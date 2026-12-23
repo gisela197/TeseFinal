@@ -1,0 +1,37 @@
+# requirements.txt — Cenário 1 RAG + Avaliação RAGAS
+# Recomendado: Python 3.12
+# Criar ambiente:
+#   py -3.12 -m venv .venv
+#   .\.venv\Scripts\activate
+#   python -m pip install -r requirements.txt
+
+# Base do cenário RAG / Text-to-SQL
+pandas
+numpy
+networkx
+psycopg2-binary
+ollama
+sentence-transformers
+faiss-cpu
+
+# Avaliação com biblioteca oficial RAGAS
+ragas==0.3.9
+datasets
+scikit-network
+
+# Dependências LangChain compatíveis com ragas==0.3.9
+langchain-core>=0.2,<0.3
+langchain-openai>=0.1,<0.2
+langchain-community>=0.2,<0.3
+
+# Dependências úteis para embeddings/modelos locais
+torch
+transformers
+huggingface-hub
+scikit-learn
+scipy
+tqdm
+
+# Nota:
+# Não incluir langchain-ollama 1.x neste ambiente, porque pode puxar langchain-core 1.x
+# e criar conflitos com ragas==0.3.9.

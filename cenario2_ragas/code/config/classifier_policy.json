@@ -1,0 +1,150 @@
+{
+  "retrieval_mode": "embedding_only",
+  "classifier_evidence_gate": false,
+  "metric_classifiers": {
+    "bookings": [
+      "C1_primary"
+    ],
+    "distance_km": [
+      "C1_primary"
+    ],
+    "travel_time_min": [
+      "C1_primary"
+    ],
+    "battery_consumed_kw": [
+      "C1_primary"
+    ],
+    "efficiency_kwh_per_km": [
+      "C1_primary"
+    ],
+    "route_completion_rate": [
+      "C1_secondary"
+    ],
+    "route_completion_count": [
+      "C1_secondary"
+    ],
+    "alert_count": [
+      "C1_secondary"
+    ],
+    "battery_start_kw": [
+      "C1_secondary"
+    ],
+    "battery_end_kw": [
+      "C1_secondary"
+    ],
+    "avg_speed": [
+      "C1_secondary"
+    ],
+    "avg_battery_pct": [
+      "C1_secondary"
+    ],
+    "telemetry_record_count": [
+      "C1_secondary"
+    ],
+    "avg_altitude": [],
+    "max_mileage": [],
+    "route_completion_duration": [
+      "C1_secondary"
+    ],
+    "watermark_lag_minutes": [],
+    "etl_run_count": [],
+    "etl_duration_seconds": [],
+    "etl_loaded_rows": []
+  },
+  "context_classifiers": {
+    "time": [
+      "C3"
+    ],
+    "bus": [
+      "C3"
+    ],
+    "route": [
+      "C3"
+    ],
+    "customer": [],
+    "od": [],
+    "geo": []
+  },
+  "dw_object_classifiers": {
+    "fact_trip": [
+      "C1_primary",
+      "C2"
+    ],
+    "fact_metric_value": [
+      "C1_primary",
+      "C2"
+    ],
+    "fact_vehicle_telemetry": [
+      "C2"
+    ],
+    "fact_route_completion": [
+      "C1_secondary"
+    ],
+    "fact_alert": [
+      "C1_secondary"
+    ],
+    "dim_bus": [
+      "C3"
+    ],
+    "dim_time": [
+      "C3"
+    ],
+    "dim_route": [
+      "C3"
+    ],
+    "dim_metric": [],
+    "dim_customer": [],
+    "dim_od_pair": [],
+    "dim_transport_stop": [],
+    "etl_run_log": [],
+    "etl_watermark": [],
+    "v_etl_pipeline_health": [],
+    "v_etl_alert_rule_state": [],
+    "v_etl_run_metrics_24h": []
+  },
+  "classifier_priority_weights": {
+    "C1_primary": 0.90,
+    "C1_secondary": 0.70,
+    "C2": 0.40,
+    "C3": 0.60
+  },
+
+  "context_priority": {
+    "time": 0.9,
+    "bus": 0.9,
+    "route": 0.6,
+    "customer": 0.2,
+    "od": 0.2,
+    "geo": 0.2
+  },
+
+  "embedding_dynamic_weights": [
+    { "min_embedding": 0.8,  "weights": { "embedding": 0.30, "classifier": 0.70 } },
+    { "min_embedding": 0.65, "weights": { "embedding": 0.20, "classifier": 0.80 } },
+    { "min_embedding": 0.5,  "weights": { "embedding": 0.15, "classifier": 0.85 } },
+    { "min_embedding": 0.0,  "weights": { "embedding": 0.10, "classifier": 0.90 } }
+  ],
+ 
+  "thresholds": {
+    "classifier_lexical_threshold": 0.65,
+    "context_min_embedding_without_lexical": 0.45,
+    "context_min_priority_without_lexical": 0.75,
+    "context_selection_min_score_without_lexical": 0.55
+  },
+
+  "bonuses": {
+    "c3_dimensional_intent": 0.15
+  },
+  "graph_path_scoring": {
+    "retrieval_score": 0.30,
+    "graph_path_score": 0.70
+  },
+  "graph_path_components": {
+    "metric_priority": 0.40,
+    "context_priority": 0.30,
+    "table_priority": 0.20,
+    "structural_integrity": 0.05,
+    "join_coverage": 0.03,
+    "allowed_context_coverage": 0.02
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "embedding_model": "intfloat/multilingual-e5-base",
+  "llm_model": "qwen2.5:7b",
+  "max_tokens": 300
+}

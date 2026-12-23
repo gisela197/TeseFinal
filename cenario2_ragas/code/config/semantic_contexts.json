@@ -1,0 +1,51 @@
+{
+  "time": {
+    "aliases": ["por dia", "por semana", "por mes", "por mês", "por ano", "hoje", "ontem", "esta semana", "este mes", "este mês", "este ano", "diario", "diário", "semanal", "mensal", "anual", "periodo", "período", "ao longo do tempo"],
+    "table": "dim_time",
+    "status": "available",
+    "group_fields": {
+      "default": "analytics.dim_time.utc_date",
+      "day": "analytics.dim_time.utc_date",
+      "week": "analytics.dim_time.iso_week",
+      "month": "analytics.dim_time.month_of_year",
+      "year": "analytics.dim_time.calendar_year"
+    },
+    "description": ""
+  },
+  "bus": {
+    "aliases": ["por autocarro", "por autocarros", "por veículo", "por veículos", "por veiculo", "por veiculos", "autocarro", "autocarros", "veículo", "veículos", "veiculo", "veiculos", "bus"],
+    "table": "dim_bus",
+    "status": "available",
+    "group_fields": {"default": "analytics.dim_bus.bus_id"},
+    "description": ""
+  },
+  "route": {
+    "aliases": ["por rota", "rota", "rotas", "route"],
+    "table": "dim_route",
+    "status": "limited",
+    "group_fields": {"default": "analytics.dim_route.route_id"},
+    "fact_group_fields": {"fact_route_completion": "analytics.fact_route_completion.route_id"},
+    "description": ""
+  },
+  "customer": {
+    "aliases": ["por cliente", "cliente", "clientes", "customer"],
+    "table": "dim_customer",
+    "status": "missing",
+    "group_fields": {"default": "analytics.dim_customer.customer_id"},
+    "description": ""
+  },
+  "od": {
+    "aliases": ["origem destino", "par od", "od"],
+    "table": "dim_od_pair",
+    "status": "missing",
+    "group_fields": {"default": "analytics.dim_od_pair.od_key"},
+    "description": ""
+  },
+  "geo": {
+    "aliases": ["paragem", "paragens", "gps", "latitude", "longitude", "mapa"],
+    "table": "dim_transport_stop",
+    "status": "available",
+    "group_fields": {"default": "analytics.dim_transport_stop.stop_id"},
+    "description": ""
+  }
+}

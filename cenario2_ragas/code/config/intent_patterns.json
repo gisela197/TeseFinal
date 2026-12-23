@@ -1,0 +1,7 @@
+{
+  "dimensional_intent_triggers": [
+    "por autocarro", "por autocarros", "por veiculo", "por veiculos", "por veículo", "por veículos",
+    "por rota", "por rotas", "por dia", "por semana", "por mes", "por mês", "por ano",
+    "compara", "comparar", "comparação", "versus", "ranking", "top", "maior", "menor", "melhor", "pior"
+  ]
+}

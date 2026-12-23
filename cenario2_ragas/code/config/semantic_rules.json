@@ -1,0 +1,66 @@
+{
+  "generic_aliases": [],
+  "alias_match": {
+    "specificity_bonus_per_token": 0.03,
+    "specificity_bonus_max": 0.12,
+    "generic_penalty": 0.05,
+    "substring_base": 0.80,
+    "substring_coverage_weight": 0.10,
+    "overlap_weight": 0.65
+  },
+  "context_stopwords": [
+    "por", "de", "da", "do", "das", "dos", "em", "no", "na", "nos", "nas",
+    "ao", "a", "o", "as", "os", "e", "com", "para", "cada"
+  ],
+  "context_alias_match": {
+    "substring_score": 0.98,
+    "full_overlap_score": 0.90,
+    "partial_overlap_min": 0.67,
+    "partial_overlap_score": 0.70
+  },
+  "aggregation_keywords": {
+    "AVG": ["media", "média", "medio", "médio", "em media", "em média"],
+    "SUM": ["total", "soma", "somatorio", "somatório", "acumulado"],
+    "MAX": ["maximo", "máximo", "maior", "maxima", "máxima", "top"],
+    "MIN": ["minimo", "mínimo", "menor", "minima", "mínima"],
+    "COUNT": ["quantos", "quantas", "numero de", "número de", "contagem", "count"]
+  },
+  "time_granularity_keywords": {
+    "week": ["semana", "weekly"],
+    "month": ["mes", "mês", "mensal"],
+    "year": ["ano", "anual"],
+    "default": "day"
+  },
+  "time_grouping_phrases": {
+    "day": ["por dia", "por periodo", "por período"],
+    "week": ["por semana"],
+    "month": ["por mes", "por mês"],
+    "year": ["por ano"]
+  },
+  "time_filter": {
+    "months": {
+      "janeiro": 1,
+      "fevereiro": 2,
+      "marco": 3,
+      "março": 3,
+      "abril": 4,
+      "maio": 5,
+      "junho": 6,
+      "julho": 7,
+      "agosto": 8,
+      "setembro": 9,
+      "outubro": 10,
+      "novembro": 11,
+      "dezembro": 12
+    },
+    "point_references": {"hoje": "today", "ontem": "yesterday"},
+    "current_period_prefixes": ["esta", "este"],
+    "relative_period_prefixes": ["ultima", "última", "ultimo", "último"],
+    "unit_map": {
+      "dia": "day", "dias": "day",
+      "semana": "week", "semanas": "week",
+      "mes": "month", "mês": "month", "meses": "month",
+      "ano": "year", "anos": "year"
+    }
+  }
+}

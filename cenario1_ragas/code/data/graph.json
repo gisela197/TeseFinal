@@ -1,0 +1,575 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "id": "dim_time",
+      "name": "dim_time",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "dimensional",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "dim_metric",
+      "name": "dim_metric",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "dimensional",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "dim_bus",
+      "name": "dim_bus",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "dimensional",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "dim_route",
+      "name": "dim_route",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "dimensional",
+      "status": "limited",
+      "description": ""
+    },
+    {
+      "id": "dim_customer",
+      "name": "dim_customer",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "dimensional",
+      "status": "missing",
+      "description": ""
+    },
+    {
+      "id": "dim_od_pair",
+      "name": "dim_od_pair",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "dimensional",
+      "status": "missing",
+      "description": ""
+    },
+    {
+      "id": "dim_transport_stop",
+      "name": "dim_transport_stop",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "dimensional",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "fact_metric_value",
+      "name": "fact_metric_value",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "star_schema",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "fact_trip",
+      "name": "fact_trip",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "star_schema",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "fact_vehicle_telemetry",
+      "name": "fact_vehicle_telemetry",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "operational",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "fact_alert",
+      "name": "fact_alert",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "operational",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "fact_route_completion",
+      "name": "fact_route_completion",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "operational",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "etl_run_log",
+      "name": "etl_run_log",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "observability",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "etl_watermark",
+      "name": "etl_watermark",
+      "node_type": "dw_object",
+      "object_type": "table",
+      "schema": "analytics",
+      "layer": "observability",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "v_etl_pipeline_health",
+      "name": "v_etl_pipeline_health",
+      "node_type": "dw_object",
+      "object_type": "view",
+      "schema": "analytics",
+      "layer": "observability",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "v_etl_alert_rule_state",
+      "name": "v_etl_alert_rule_state",
+      "node_type": "dw_object",
+      "object_type": "view",
+      "schema": "analytics",
+      "layer": "observability",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "v_etl_run_metrics_24h",
+      "name": "v_etl_run_metrics_24h",
+      "node_type": "dw_object",
+      "object_type": "view",
+      "schema": "analytics",
+      "layer": "observability",
+      "status": "available",
+      "description": ""
+    },
+    {
+      "id": "bookings",
+      "name": "bookings",
+      "node_type": "metric",
+      "metric_type": "count_rows",
+      "description": "",
+      "aliases": [
+        "bookings",
+        "viagens"
+      ],
+      "base_table": "fact_trip",
+      "expression_sql": "COUNT(*)",
+      "metric_filter_sql": null,
+      "required_tables": [
+        "fact_trip"
+      ],
+      "allowed_contexts": [],
+      "default_agg": "COUNT"
+    },
+    {
+      "id": "distance_km",
+      "name": "distance_km",
+      "node_type": "metric",
+      "metric_type": "direct_column",
+      "description": "",
+      "aliases": [
+        "distance_km",
+        "distancia"
+      ],
+      "base_table": "fact_trip",
+      "expression_sql": "SUM(analytics.fact_trip.distance_km)",
+      "metric_filter_sql": null,
+      "required_tables": [
+        "fact_trip"
+      ],
+      "allowed_contexts": [],
+      "default_agg": "SUM"
+    },
+    {
+      "id": "travel_time_min",
+      "name": "travel_time_min",
+      "node_type": "metric",
+      "metric_type": "direct_column",
+      "description": "",
+      "aliases": [
+        "travel_time_min",
+        "tempo"
+      ],
+      "base_table": "fact_trip",
+      "expression_sql": "AVG(analytics.fact_trip.travel_time_min)",
+      "metric_filter_sql": null,
+      "required_tables": [
+        "fact_trip"
+      ],
+      "allowed_contexts": [],
+      "default_agg": "AVG"
+    },
+    {
+      "id": "battery_consumed_kw",
+      "name": "battery_consumed_kw",
+      "node_type": "metric",
+      "metric_type": "direct_column",
+      "description": "",
+      "aliases": [
+        "battery_consumed_kw",
+        "bateria",
+        "consumo"
+      ],
+      "base_table": "fact_trip",
+      "expression_sql": "SUM(analytics.fact_trip.battery_consumed_kw)",
+      "metric_filter_sql": null,
+      "required_tables": [
+        "fact_trip"
+      ],
+      "allowed_contexts": [],
+      "default_agg": "SUM"
+    },
+    {
+      "id": "battery_start_kw",
+      "name": "battery_start_kw",
+      "node_type": "metric",
+      "metric_type": "direct_column",
+      "description": "",
+      "aliases": [
+        "battery_start_kw",
+        "bateria inicial"
+      ],
+      "base_table": "fact_trip",
+      "expression_sql": "AVG(analytics.fact_trip.battery_start_kw)",
+      "metric_filter_sql": null,
+      "required_tables": [
+        "fact_trip"
+      ],
+      "allowed_contexts": [],
+      "default_agg": "AVG"
+    },
+    {
+      "id": "battery_end_kw",
+      "name": "battery_end_kw",
+      "node_type": "metric",
+      "metric_type": "direct_column",
+      "description": "",
+      "aliases": [
+        "battery_end_kw",
+        "bateria final"
+      ],
+      "base_table": "fact_trip",
+      "expression_sql": "AVG(analytics.fact_trip.battery_end_kw)",
+      "metric_filter_sql": null,
+      "required_tables": [
+        "fact_trip"
+      ],
+      "allowed_contexts": [],
+      "default_agg": "AVG"
+    },
+    {
+      "id": "efficiency_kwh_per_km",
+      "name": "efficiency_kwh_per_km",
+      "node_type": "metric",
+      "metric_type": "derived",
+      "description": "",
+      "aliases": [
+        "efficiency_kwh_per_km",
+        "eficiencia"
+      ],
+      "base_table": "fact_trip",
+      "expression_sql": "SUM(analytics.fact_trip.battery_consumed_kw) / NULLIF(SUM(analytics.fact_trip.distance_km), 0)",
+      "metric_filter_sql": null,
+      "required_tables": [
+        "fact_trip"
+      ],
+      "allowed_contexts": [],
+      "default_agg": null
+    },
+    {
+      "id": "avg_speed",
+      "name": "avg_speed",
+      "node_type": "metric",
+      "metric_type": "direct_column",
+      "description": "",
+      "aliases": [
+        "avg_speed",
+        "velocidade"
+      ],
+      "base_table": "fact_vehicle_telemetry",
+      "expression_sql": "AVG(analytics.fact_vehicle_telemetry.avg_speed)",
+      "metric_filter_sql": null,
+      "required_tables": [
+        "fact_vehicle_telemetry"
+      ],
+      "allowed_contexts": [],
+      "default_agg": "AVG"
+    },
+    {
+      "id": "avg_battery_pct",
+      "name": "avg_battery_pct",
+      "node_type": "metric",
+      "metric_type": "direct_column",
+      "description": "",
+      "aliases": [
+        "avg_battery_pct",
+        "percentagem bateria"
+      ],
+      "base_table": "fact_vehicle_telemetry",
+      "expression_sql": "AVG(analytics.fact_vehicle_telemetry.avg_battery_pct)",
+      "metric_filter_sql": null,
+      "required_tables": [
+        "fact_vehicle_telemetry"
+      ],
+      "allowed_contexts": [],
+      "default_agg": "AVG"
+    },
+    {
+      "id": "alert_count",
+      "name": "alert_count",
+      "node_type": "metric",
+      "metric_type": "count_rows",
+      "description": "",
+      "aliases": [
+        "alert_count",
+        "alertas"
+      ],
+      "base_table": "fact_alert",
+      "expression_sql": "COUNT(analytics.fact_alert.alert_id)",
+      "metric_filter_sql": null,
+      "required_tables": [
+        "fact_alert"
+      ],
+      "allowed_contexts": [],
+      "default_agg": "COUNT"
+    },
+    {
+      "id": "watermark_lag_minutes",
+      "name": "watermark_lag_minutes",
+      "node_type": "metric",
+      "metric_type": "direct_column",
+      "description": "",
+      "aliases": [
+        "watermark_lag_minutes",
+        "lag"
+      ],
+      "base_table": "v_etl_pipeline_health",
+      "expression_sql": "MAX(analytics.v_etl_pipeline_health.watermark_lag_minutes)",
+      "metric_filter_sql": null,
+      "required_tables": [
+        "v_etl_pipeline_health"
+      ],
+      "allowed_contexts": [],
+      "default_agg": "MAX"
+    },
+    {
+      "id": "time",
+      "name": "time",
+      "node_type": "context",
+      "description": "",
+      "aliases": [
+        "por dia",
+        "por semana",
+        "por mes",
+        "por ano"
+      ],
+      "table": "dim_time",
+      "group_fields": {
+        "default": "analytics.dim_time.utc_date",
+        "day": "analytics.dim_time.utc_date",
+        "week": "analytics.dim_time.iso_week",
+        "month": "analytics.dim_time.month_of_year",
+        "year": "analytics.dim_time.calendar_year"
+      },
+      "fact_group_fields": {},
+      "status": "available"
+    },
+    {
+      "id": "bus",
+      "name": "bus",
+      "node_type": "context",
+      "description": "",
+      "aliases": [
+        "por autocarro",
+        "autocarro",
+        "veiculo",
+        "veículo",
+        "bus"
+      ],
+      "table": "dim_bus",
+      "group_fields": {
+        "default": "analytics.dim_bus.bus_id"
+      },
+      "fact_group_fields": {},
+      "status": "available"
+    },
+    {
+      "id": "route",
+      "name": "route",
+      "node_type": "context",
+      "description": "",
+      "aliases": [
+        "por rota",
+        "rota",
+        "route"
+      ],
+      "table": "dim_route",
+      "group_fields": {
+        "default": "analytics.dim_route.route_id"
+      },
+      "fact_group_fields": {
+        "fact_route_completion": "analytics.fact_route_completion.route_id"
+      },
+      "status": "limited"
+    }
+  ],
+  "edges": [
+    {
+      "relation": "joinable_to",
+      "join_sql": "JOIN analytics.dim_time ON analytics.fact_trip.start_time_key = analytics.dim_time.time_key",
+      "semantic_role": "time",
+      "source": "fact_trip",
+      "target": "dim_time"
+    },
+    {
+      "relation": "joinable_to",
+      "join_sql": "JOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key",
+      "semantic_role": "bus",
+      "source": "fact_trip",
+      "target": "dim_bus"
+    },
+    {
+      "relation": "joinable_to",
+      "join_sql": "JOIN analytics.dim_route ON analytics.fact_trip.route_key = analytics.dim_route.route_key",
+      "semantic_role": "route",
+      "source": "fact_trip",
+      "target": "dim_route"
+    },
+    {
+      "relation": "joinable_to",
+      "join_sql": "JOIN analytics.dim_time ON DATE(analytics.fact_vehicle_telemetry.bucket_ts) = analytics.dim_time.utc_date",
+      "semantic_role": "time",
+      "source": "fact_vehicle_telemetry",
+      "target": "dim_time"
+    },
+    {
+      "relation": "joinable_to",
+      "join_sql": "JOIN analytics.dim_bus ON analytics.fact_vehicle_telemetry.vehicle_id = analytics.dim_bus.bus_id",
+      "semantic_role": "bus",
+      "source": "fact_vehicle_telemetry",
+      "target": "dim_bus"
+    },
+    {
+      "relation": "joinable_to",
+      "join_sql": "JOIN analytics.dim_time ON DATE(analytics.fact_alert.alert_ts) = analytics.dim_time.utc_date",
+      "semantic_role": "time",
+      "source": "fact_alert",
+      "target": "dim_time"
+    },
+    {
+      "relation": "joinable_to",
+      "join_sql": "JOIN analytics.dim_time ON DATE(analytics.fact_route_completion.start_ts) = analytics.dim_time.utc_date",
+      "semantic_role": "time",
+      "source": "fact_route_completion",
+      "target": "dim_time"
+    },
+    {
+      "relation": "joinable_to",
+      "join_sql": "JOIN analytics.dim_route ON analytics.fact_route_completion.route_id = analytics.dim_route.route_id",
+      "semantic_role": "route",
+      "source": "fact_route_completion",
+      "target": "dim_route"
+    },
+    {
+      "relation": "requires_table",
+      "source": "bookings",
+      "target": "fact_trip"
+    },
+    {
+      "relation": "requires_table",
+      "source": "distance_km",
+      "target": "fact_trip"
+    },
+    {
+      "relation": "requires_table",
+      "source": "travel_time_min",
+      "target": "fact_trip"
+    },
+    {
+      "relation": "requires_table",
+      "source": "battery_consumed_kw",
+      "target": "fact_trip"
+    },
+    {
+      "relation": "requires_table",
+      "source": "battery_start_kw",
+      "target": "fact_trip"
+    },
+    {
+      "relation": "requires_table",
+      "source": "battery_end_kw",
+      "target": "fact_trip"
+    },
+    {
+      "relation": "requires_table",
+      "source": "efficiency_kwh_per_km",
+      "target": "fact_trip"
+    },
+    {
+      "relation": "requires_table",
+      "source": "avg_speed",
+      "target": "fact_vehicle_telemetry"
+    },
+    {
+      "relation": "requires_table",
+      "source": "avg_battery_pct",
+      "target": "fact_vehicle_telemetry"
+    },
+    {
+      "relation": "requires_table",
+      "source": "alert_count",
+      "target": "fact_alert"
+    },
+    {
+      "relation": "requires_table",
+      "source": "watermark_lag_minutes",
+      "target": "v_etl_pipeline_health"
+    },
+    {
+      "relation": "mapped_to",
+      "source": "time",
+      "target": "dim_time"
+    },
+    {
+      "relation": "mapped_to",
+      "source": "bus",
+      "target": "dim_bus"
+    },
+    {
+      "relation": "mapped_to",
+      "source": "route",
+      "target": "dim_route"
+    }
+  ]
+}

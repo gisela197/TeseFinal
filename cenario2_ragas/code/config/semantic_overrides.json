@@ -1,0 +1,20 @@
+{
+  "object_overrides": {
+    "dim_route": {"status": "limited", "description": "Dimensão de rotas. Limitada se route_id estiver maioritariamente como unknown."},
+    "dim_customer": {"status": "missing", "description": "Dimensão de clientes, se estiver vazia no DW."},
+    "dim_od_pair": {"status": "missing", "description": "Dimensão origem-destino, se estiver vazia no DW."}
+  },
+  "time_columns": {
+    "fact_metric_value": "metric_ts",
+    "fact_trip": "trip_start_ts",
+    "fact_route_completion": "start_ts",
+    "fact_alert": "alert_ts",
+    "fact_vehicle_telemetry": "bucket_ts",
+    "etl_run_log": "started_at"
+  },
+  "semantic_joins": {
+    "fact_alert.time": "JOIN analytics.dim_time ON DATE(analytics.fact_alert.alert_ts) = analytics.dim_time.utc_date",
+    "fact_route_completion.time": "JOIN analytics.dim_time ON DATE(analytics.fact_route_completion.start_ts) = analytics.dim_time.utc_date",
+    "fact_vehicle_telemetry.time": "JOIN analytics.dim_time ON DATE(analytics.fact_vehicle_telemetry.bucket_ts) = analytics.dim_time.utc_date"
+  }
+}

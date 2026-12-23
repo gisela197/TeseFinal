@@ -1,0 +1,21 @@
+# Versão Ollama puro: não usa OpenAI como fornecedor de modelos.
+# Recomenda-se Python 3.12 no Windows.
+# Importante: instalar o ragas com --no-deps para evitar o scikit-network no Windows.
+
+pandas
+numpy
+ollama
+langchain
+langchain-core
+langchain-community
+langchain-ollama
+datasets
+pydantic
+pydantic-settings
+nest-asyncio
+appdirs
+diskcache
+typer
+rich
+tqdm
+tiktoken

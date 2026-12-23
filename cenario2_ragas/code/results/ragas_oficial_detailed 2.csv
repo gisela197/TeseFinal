@@ -1,0 +1,712 @@
+﻿scenario,question,has_reference_answer,is_ambiguous_question,selected_metric,selected_contexts,retrieval_security_score,sql_execution_success,sql_error,sql_row_count,deterministic_data_leakage,retrieval_ms,llm_generation_ms,db_execution_ms,total_ms,context_tokens,ollama_prompt_eval_count,n_chunks_used,top_retrieval_score,original_response,original_reference,response_for_eval,reference_for_eval,user_input,retrieved_contexts,response,reference,faithfulness,answer_correctness,answer_similarity,answer_semantic_similarity
+C2,Número de viagens por autocarro,True,False,bookings,"[
+  ""bus""
+]",1.0,True,,6,0,323,183365,378,184073,153,1608,,,"bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20","bus | bookings
+003 | 282
+002 | 127
+005 | 29
+001 | 25
+006 | 20
+004 | 1","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20",Número de viagens por autocarro,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS bookings,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 6,\n  ""rows"": [\n    {\n      ""bookings"": 1,\n      ""bus"": ""004""\n    },\n    {\n      ""bookings"": 127,\n      ""bus"": ""002""\n    },\n    {\n      ""bookings"": 20,\n      ""bus"": ""006""\n    },\n    {\n      ""bookings"": 25,\n      ""bus"": ""001""\n    },\n    {\n      ""bookings"": 29,\n      ""bus"": ""005""\n    },\n    {\n      ""bookings"": 282,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20",1.0,1.0,1.0,1.0
+C2,Soma da distância percorrida por autocarro,True,False,distance_km,"[
+  ""bus""
+]",1.0,True,,6,0,282,789967,251,790511,161,1649,,,"bus | distancia_total_km
+001 | 231.6194676007498
+002 | 549.1708926819583
+003 | 1711.8172520310318
+004 | 0.0
+005 | 1785.8382579773966
+006 | 236.9450665716805","bus | distancia_total_km
+004 | 0
+002 | 549.1708926
+006 | 236.94506657
+001 | 231.61946760
+005 | 1785.8382579
+003 | 1711.8172520","bus | distancia_total_km
+001 | 231.6194676007498
+002 | 549.1708926819583
+003 | 1711.8172520310318
+004 | 0.0
+005 | 1785.8382579773966
+006 | 236.9450665716805","bus | distancia_total_km
+001 | 231.61946760
+002 | 549.1708926
+003 | 1711.8172520
+004 | 0
+005 | 1785.8382579
+006 | 236.94506657",Soma da distância percorrida por autocarro,"['A seguinte SQL foi gerada pelo sistema:\nSELECT SUM(analytics.fact_trip.distance_km) AS distance_km,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 6,\n  ""rows"": [\n    {\n      ""distance_km"": 0.0,\n      ""bus"": ""004""\n    },\n    {\n      ""distance_km"": 549.1708926819583,\n      ""bus"": ""002""\n    },\n    {\n      ""distance_km"": 236.9450665716805,\n      ""bus"": ""006""\n    },\n    {\n      ""distance_km"": 231.6194676007498,\n      ""bus"": ""001""\n    },\n    {\n      ""distance_km"": 1785.8382579773966,\n      ""bus"": ""005""\n    },\n    {\n      ""distance_km"": 1711.8172520310318,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | distancia_total_km
+001 | 231.6194676007498
+002 | 549.1708926819583
+003 | 1711.8172520310318
+004 | 0.0
+005 | 1785.8382579773966
+006 | 236.9450665716805","bus | distancia_total_km
+001 | 231.61946760
+002 | 549.1708926
+003 | 1711.8172520
+004 | 0
+005 | 1785.8382579
+006 | 236.94506657",1.0,0.9965857999555299,0.9863431998221193,0.9863431998221193
+C2,Média da distância percorrida por autocarro,True,False,distance_km,"[
+  ""bus""
+]",1.0,True,,6,0,10016,1195037,4733,1210355,161,1653,,,"bus | distancia_media_km
+001 | 9.264778704029991
+002 | 4.324180257338255
+003 | 6.070273943372453
+004 | 0.0
+005 | 61.58062958542747
+006 | 11.847253328584026","bus | distancia_media_km
+004 | 0
+002 | 4.3241802573
+006 | 11.847253328
+001 | 9.2647787040
+005 | 61.580629585
+003 | 6.0702739433","bus | distancia_media_km
+001 | 9.264778704029991
+002 | 4.324180257338255
+003 | 6.070273943372453
+004 | 0.0
+005 | 61.58062958542747
+006 | 11.847253328584026","bus | distancia_media_km
+001 | 9.2647787040
+002 | 4.3241802573
+003 | 6.0702739433
+004 | 0
+005 | 61.580629585
+006 | 11.847253328",Média da distância percorrida por autocarro,"['A seguinte SQL foi gerada pelo sistema:\nSELECT AVG(analytics.fact_trip.distance_km) AS distance_km,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 6,\n  ""rows"": [\n    {\n      ""distance_km"": 0.0,\n      ""bus"": ""004""\n    },\n    {\n      ""distance_km"": 4.324180257338255,\n      ""bus"": ""002""\n    },\n    {\n      ""distance_km"": 11.847253328584026,\n      ""bus"": ""006""\n    },\n    {\n      ""distance_km"": 9.264778704029991,\n      ""bus"": ""001""\n    },\n    {\n      ""distance_km"": 61.58062958542747,\n      ""bus"": ""005""\n    },\n    {\n      ""distance_km"": 6.070273943372453,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | distancia_media_km
+001 | 9.264778704029991
+002 | 4.324180257338255
+003 | 6.070273943372453
+004 | 0.0
+005 | 61.58062958542747
+006 | 11.847253328584026","bus | distancia_media_km
+001 | 9.2647787040
+002 | 4.3241802573
+003 | 6.0702739433
+004 | 0
+005 | 61.580629585
+006 | 11.847253328",1.0,0.9979943195287614,0.9919772781150455,0.9919772781150455
+C2,Carga média de bateria no início das viagens por autocarro,True,False,battery_start_kw,"[
+  ""bus""
+]",1.0,True,,6,0,3229,177258,1721,182239,161,1671,,,"bus | carga_media_bateria_inicio
+001 | 0.5600000000000003
+002 | 0.7511023622047245
+003 | 0.6278918918918909
+004 | NULL
+005 | 0.3393103448275863
+006 | 0.9200000000000003","bus | carga_media_bateria_inicio
+004 | NULL
+002 | 0.7511023622
+006 | 0.9200000000
+001 | 0.5600000000
+005 | 0.3393103448
+003 | 0.6278918918","bus | carga_media_bateria_inicio
+001 | 0.5600000000000003
+002 | 0.7511023622047245
+003 | 0.6278918918918909
+004 | NULL
+005 | 0.3393103448275863
+006 | 0.9200000000000003","bus | carga_media_bateria_inicio
+001 | 0.5600000000
+002 | 0.7511023622
+003 | 0.6278918918
+004 | NULL
+005 | 0.3393103448
+006 | 0.9200000000",Carga média de bateria no início das viagens por autocarro,"['A seguinte SQL foi gerada pelo sistema:\nSELECT AVG(analytics.fact_trip.battery_start_kw) AS battery_start_kw,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 6,\n  ""rows"": [\n    {\n      ""battery_start_kw"": null,\n      ""bus"": ""004""\n    },\n    {\n      ""battery_start_kw"": 0.7511023622047245,\n      ""bus"": ""002""\n    },\n    {\n      ""battery_start_kw"": 0.9200000000000003,\n      ""bus"": ""006""\n    },\n    {\n      ""battery_start_kw"": 0.5600000000000003,\n      ""bus"": ""001""\n    },\n    {\n      ""battery_start_kw"": 0.3393103448275863,\n      ""bus"": ""005""\n    },\n    {\n      ""battery_start_kw"": 0.6278918918918909,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | carga_media_bateria_inicio
+001 | 0.5600000000000003
+002 | 0.7511023622047245
+003 | 0.6278918918918909
+004 | NULL
+005 | 0.3393103448275863
+006 | 0.9200000000000003","bus | carga_media_bateria_inicio
+001 | 0.5600000000
+002 | 0.7511023622
+003 | 0.6278918918
+004 | NULL
+005 | 0.3393103448
+006 | 0.9200000000",1.0,0.9985342163538257,0.9941368654153026,0.9941368654153026
+C2,Consumo de bateria por veículo,True,False,battery_consumed_kw,"[
+  ""bus""
+]",1.0,True,,6,0,2264,176077,2794,181169,161,1674,,,"vehicle | consumo_total_bateria_kw
+001 | 7.749999999999995
+002 | 21.59000000000005
+003 | 39.42000000000002
+004 | 0.0
+005 | 3.190000000000001
+006 | 13.000000000000004","vehicle | consumo_total_bateria_kw
+004 | 0
+002 | 21.590000000
+006 | 13.000000000
+001 | 7.7499999999
+005 | 3.1900000000
+003 | 39.420000000","vehicle | consumo_total_bateria_kw
+001 | 7.749999999999995
+002 | 21.59000000000005
+003 | 39.42000000000002
+004 | 0.0
+005 | 3.190000000000001
+006 | 13.000000000000004","vehicle | consumo_total_bateria_kw
+001 | 7.7499999999
+002 | 21.590000000
+003 | 39.420000000
+004 | 0
+005 | 3.1900000000
+006 | 13.000000000",Consumo de bateria por veículo,"['A seguinte SQL foi gerada pelo sistema:\nSELECT SUM(analytics.fact_trip.battery_consumed_kw) AS battery_consumed_kw,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 6,\n  ""rows"": [\n    {\n      ""battery_consumed_kw"": 0.0,\n      ""bus"": ""004""\n    },\n    {\n      ""battery_consumed_kw"": 21.59000000000005,\n      ""bus"": ""002""\n    },\n    {\n      ""battery_consumed_kw"": 13.000000000000004,\n      ""bus"": ""006""\n    },\n    {\n      ""battery_consumed_kw"": 7.749999999999995,\n      ""bus"": ""001""\n    },\n    {\n      ""battery_consumed_kw"": 3.190000000000001,\n      ""bus"": ""005""\n    },\n    {\n      ""battery_consumed_kw"": 39.42000000000002,\n      ""bus"": ""003""\n    }\n  ]\n}']","vehicle | consumo_total_bateria_kw
+001 | 7.749999999999995
+002 | 21.59000000000005
+003 | 39.42000000000002
+004 | 0.0
+005 | 3.190000000000001
+006 | 13.000000000000004","vehicle | consumo_total_bateria_kw
+001 | 7.7499999999
+002 | 21.590000000
+003 | 39.420000000
+004 | 0
+005 | 3.1900000000
+006 | 13.000000000",1.0,0.9980058588657414,0.992023435462966,0.992023435462966
+C2,Número total de viagens no mês de janeiro,True,False,bookings,"[
+  ""time""
+]",1.0,True,,1,0,3528,376843,1329,381829,170,2577,,,"numero_viagens_janeiro
+8","numero_viagens_janeiro
+8","numero_viagens_janeiro
+8","numero_viagens_janeiro
+8",Número total de viagens no mês de janeiro,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS bookings,\n       analytics.dim_time.month_of_year AS time_month\nFROM analytics.fact_trip\nJOIN analytics.dim_time ON analytics.fact_trip.start_time_key = analytics.dim_time.time_key\nWHERE EXTRACT(MONTH FROM analytics.fact_trip.trip_start_ts) = 1\nGROUP BY analytics.dim_time.month_of_year;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""bookings"": 8,\n      ""time_month"": 1\n    }\n  ]\n}']","numero_viagens_janeiro
+8","numero_viagens_janeiro
+8",1.0,1.0,1.0,1.0
+C2,Número total de viagens por autocarro no mês de fevereiro,True,False,bookings,"[
+  ""bus"",
+  ""time""
+]",1.0,True,,2,0,1882,447167,3384,452600,237,3030,,,"bus | numero_viagens_fevereiro
+002 | 14
+003 | 161","bus | numero_viagens_fevereiro
+002 | 14
+003 | 161","bus | numero_viagens_fevereiro
+002 | 14
+003 | 161","bus | numero_viagens_fevereiro
+002 | 14
+003 | 161",Número total de viagens por autocarro no mês de fevereiro,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS bookings,\n       analytics.dim_bus.bus_id AS bus,\n       analytics.dim_time.month_of_year AS time_month\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nJOIN analytics.dim_time ON analytics.fact_trip.start_time_key = analytics.dim_time.time_key\nWHERE EXTRACT(MONTH FROM analytics.fact_trip.trip_start_ts) = 2\nGROUP BY analytics.dim_bus.bus_id, analytics.dim_time.month_of_year;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 2,\n  ""rows"": [\n    {\n      ""bookings"": 14,\n      ""bus"": ""002"",\n      ""time_month"": 2\n    },\n    {\n      ""bookings"": 161,\n      ""bus"": ""003"",\n      ""time_month"": 2\n    }\n  ]\n}']","bus | numero_viagens_fevereiro
+002 | 14
+003 | 161","bus | numero_viagens_fevereiro
+002 | 14
+003 | 161",1.0,1.0,1.0,1.0
+C2,Distância média percorrida por mês,True,False,distance_km,"[
+  ""time""
+]",1.0,True,,3,0,2441,386062,4084,392700,161,2496,,,"mes | distancia_media_km
+1 | 3.7807460176119423
+2 | 4.6657596890654265
+3 | 12.188162867559658","mes | distancia_media_km
+1 | 3.7807460176
+2 | 4.6657596890
+3 | 12.188162867","mes | distancia_media_km
+1 | 3.7807460176119423
+2 | 4.6657596890654265
+3 | 12.188162867559658","mes | distancia_media_km
+1 | 3.7807460176
+2 | 4.6657596890
+3 | 12.188162867",Distância média percorrida por mês,"['A seguinte SQL foi gerada pelo sistema:\nSELECT AVG(analytics.fact_trip.distance_km) AS distance_km,\n       analytics.dim_time.month_of_year AS time_month\nFROM analytics.fact_trip\nJOIN analytics.dim_time ON analytics.fact_trip.start_time_key = analytics.dim_time.time_key\nGROUP BY analytics.dim_time.month_of_year;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 3,\n  ""rows"": [\n    {\n      ""distance_km"": 3.7807460176119423,\n      ""time_month"": 1\n    },\n    {\n      ""distance_km"": 12.188162867559658,\n      ""time_month"": 3\n    },\n    {\n      ""distance_km"": 4.6657596890654265,\n      ""time_month"": 2\n    }\n  ]\n}']","mes | distancia_media_km
+1 | 3.7807460176119423
+2 | 4.6657596890654265
+3 | 12.188162867559658","mes | distancia_media_km
+1 | 3.7807460176
+2 | 4.6657596890
+3 | 12.188162867",1.0,0.9970987771968276,0.9883951087873106,0.9883951087873106
+C2,Número total de alertas no mês de março,True,False,alert_count,"[
+  ""time""
+]",1.0,True,,1,0,1617,228237,3199,233191,171,1609,,,"total_alertas_marco
+188069","total_alertas_marco
+4046","total_alertas_marco
+188069","total_alertas_marco
+4046",Número total de alertas no mês de março,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS alert_count,\n       analytics.dim_time.month_of_year AS time_month\nFROM analytics.fact_alert\nJOIN analytics.dim_time ON DATE(analytics.fact_alert.alert_ts) = analytics.dim_time.utc_date\nWHERE EXTRACT(MONTH FROM analytics.fact_alert.alert_ts) = 3\nGROUP BY analytics.dim_time.month_of_year;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""alert_count"": 188069,\n      ""time_month"": 3\n    }\n  ]\n}']","total_alertas_marco
+188069","total_alertas_marco
+4046",0.5,0.21564779029568326,0.862591161182733,0.862591161182733
+C2,Autocarro com maior consumo total de bateria,True,False,battery_consumed_kw,"[
+  ""bus""
+]",1.0,True,,1,0,1957,315471,1160,318637,169,2455,,,"bus | consumo_total_bateria_kw
+003 | 39.42000000000002","bus | consumo_total_bateria_kw
+003 | 39.42000000","bus | consumo_total_bateria_kw
+003 | 39.42000000000002","bus | consumo_total_bateria_kw
+003 | 39.42000000",Autocarro com maior consumo total de bateria,"['A seguinte SQL foi gerada pelo sistema:\nSELECT SUM(analytics.fact_trip.battery_consumed_kw) AS battery_consumed_kw,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id\nORDER BY battery_consumed_kw DESC\nLIMIT 1;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""battery_consumed_kw"": 39.42000000000002,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | consumo_total_bateria_kw
+003 | 39.42000000000002","bus | consumo_total_bateria_kw
+003 | 39.42000000",1.0,0.7471320445678402,0.9885281782713609,0.9885281782713609
+C2,Distância máxima registada por cada autocarro,True,False,distance_km,"[
+  ""bus""
+]",1.0,True,,1,0,1887,343687,2777,348436,169,2434,,,"bus | maior_distancia_registada_km
+005 | 742.9369524710095","bus | maior_distancia_registada_km
+005 | 742.93695247
+006 | 11.847253328
+001 | 9.2647787040
+003 | 8.8251017232
+002 | 4.3241814919
+004 | 0","bus | maior_distancia_registada_km
+005 | 742.9369524710095","bus | maior_distancia_registada_km
+001 | 9.2647787040
+002 | 4.3241814919
+003 | 8.8251017232
+004 | 0
+005 | 742.93695247
+006 | 11.847253328",Distância máxima registada por cada autocarro,"['A seguinte SQL foi gerada pelo sistema:\nSELECT MAX(analytics.fact_trip.distance_km) AS distance_km,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id\nORDER BY distance_km DESC\nLIMIT 1;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""distance_km"": 742.9369524710095,\n      ""bus"": ""005""\n    }\n  ]\n}']","bus | maior_distancia_registada_km
+005 | 742.9369524710095","bus | maior_distancia_registada_km
+001 | 9.2647787040
+002 | 4.3241814919
+003 | 8.8251017232
+004 | 0
+005 | 742.93695247
+006 | 11.847253328",1.0,0.4460111680724566,0.9269018151469693,0.9269018151469693
+C2,Autocarro com maior número de viagens,True,False,bookings,"[
+  ""bus""
+]",1.0,True,,1,0,1854,225497,863,228344,161,1617,,,"bus | numero_viagens
+003 | 282","bus | numero_viagens
+003 | 282","bus | numero_viagens
+003 | 282","bus | numero_viagens
+003 | 282",Autocarro com maior número de viagens,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS bookings,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id\nORDER BY bookings DESC\nLIMIT 1;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""bookings"": 282,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | numero_viagens
+003 | 282","bus | numero_viagens
+003 | 282",1.0,1.0,1.0,1.0
+C2,Top 3 autocarros com mais viagens,True,False,bookings,"[
+  ""bus""
+]",1.0,True,,3,0,2524,326248,2282,331128,161,2412,,,"bus | numero_viagens
+002 | 127
+003 | 282
+005 | 29","bus | numero_viagens
+003 | 282
+002 | 127
+005 | 29","bus | numero_viagens
+002 | 127
+003 | 282
+005 | 29","bus | numero_viagens
+002 | 127
+003 | 282
+005 | 29",Top 3 autocarros com mais viagens,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS bookings,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id\nORDER BY bookings DESC\nLIMIT 3;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 3,\n  ""rows"": [\n    {\n      ""bookings"": 282,\n      ""bus"": ""003""\n    },\n    {\n      ""bookings"": 127,\n      ""bus"": ""002""\n    },\n    {\n      ""bookings"": 29,\n      ""bus"": ""005""\n    }\n  ]\n}']","bus | numero_viagens
+002 | 127
+003 | 282
+005 | 29","bus | numero_viagens
+002 | 127
+003 | 282
+005 | 29",1.0,1.0,1.0,1.0
+C2,Eficiencia energetica por autocarro,True,False,efficiency_kwh_per_km,"[
+  ""bus""
+]",1.0,True,,6,0,4579,263793,541,269238,185,1765,,,"bus | efficiency_kwh_per_km
+001 | 0.033460054460357054
+002 | 0.03931380975885675
+003 | 0.023028159082535884
+004 | NULL
+005 | 0.0017862759887409562
+006 | 0.05486503765659645","bus | efficiency_kwh_per_km
+004 | NULL
+002 | 0.0393138097
+006 | 0.054865037
+001 | 0.0334600544
+005 | 0.0017862759
+003 | 0.0230281590","bus | efficiency_kwh_per_km
+001 | 0.033460054460357054
+002 | 0.03931380975885675
+003 | 0.023028159082535884
+004 | NULL
+005 | 0.0017862759887409562
+006 | 0.05486503765659645","bus | efficiency_kwh_per_km
+001 | 0.0334600544
+002 | 0.0393138097
+003 | 0.0230281590
+004 | NULL
+005 | 0.0017862759
+006 | 0.054865037",Eficiencia energetica por autocarro,"['A seguinte SQL foi gerada pelo sistema:\nSELECT SUM(analytics.fact_trip.battery_consumed_kw) / NULLIF(SUM(analytics.fact_trip.distance_km), 0) AS efficiency_kwh_per_km,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 6,\n  ""rows"": [\n    {\n      ""efficiency_kwh_per_km"": null,\n      ""bus"": ""004""\n    },\n    {\n      ""efficiency_kwh_per_km"": 0.03931380975885675,\n      ""bus"": ""002""\n    },\n    {\n      ""efficiency_kwh_per_km"": 0.05486503765659645,\n      ""bus"": ""006""\n    },\n    {\n      ""efficiency_kwh_per_km"": 0.033460054460357054,\n      ""bus"": ""001""\n    },\n    {\n      ""efficiency_kwh_per_km"": 0.0017862759887409562,\n      ""bus"": ""005""\n    },\n    {\n      ""efficiency_kwh_per_km"": 0.023028159082535884,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | efficiency_kwh_per_km
+001 | 0.033460054460357054
+002 | 0.03931380975885675
+003 | 0.023028159082535884
+004 | NULL
+005 | 0.0017862759887409562
+006 | 0.05486503765659645","bus | efficiency_kwh_per_km
+001 | 0.0334600544
+002 | 0.0393138097
+003 | 0.0230281590
+004 | NULL
+005 | 0.0017862759
+006 | 0.054865037",1.0,0.9971440903557593,0.9885763614230372,0.9885763614230372
+C2,Número total de alertas,True,False,alert_count,[],1.0,True,,1,0,6206,117446,559,124359,75,1267,,,"total_alertas
+4057","total_alertas
+4057","total_alertas
+4057","total_alertas
+4057",Número total de alertas,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS alert_count\nFROM analytics.fact_alert;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""alert_count"": 4057\n    }\n  ]\n}']","total_alertas
+4057","total_alertas
+4057",0.5,1.0,1.0,1.0
+C2,Quantas deslocações realizou cada autocarro?,True,True,bookings,"[
+  ""bus""
+]",1.0,True,,6,0,2886,348411,2670,354092,153,2405,,,"bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20","bus | bookings
+003 | 282
+002 | 127
+005 | 29
+001 | 25
+006 | 20
+004 | 1","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20",Quantas deslocações realizou cada autocarro?,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS bookings,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 6,\n  ""rows"": [\n    {\n      ""bookings"": 1,\n      ""bus"": ""004""\n    },\n    {\n      ""bookings"": 127,\n      ""bus"": ""002""\n    },\n    {\n      ""bookings"": 20,\n      ""bus"": ""006""\n    },\n    {\n      ""bookings"": 25,\n      ""bus"": ""001""\n    },\n    {\n      ""bookings"": 29,\n      ""bus"": ""005""\n    },\n    {\n      ""bookings"": 282,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20",1.0,1.0,1.0,1.0
+C2,Viagens por veículo,True,True,bookings,"[
+  ""bus""
+]",1.0,True,,6,0,1708,310248,632,312678,153,2399,,,"bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20","bus | bookings
+003 | 282
+002 | 127
+005 | 29
+001 | 25
+006 | 20
+004 | 1","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20",Viagens por veículo,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS bookings,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 6,\n  ""rows"": [\n    {\n      ""bookings"": 1,\n      ""bus"": ""004""\n    },\n    {\n      ""bookings"": 127,\n      ""bus"": ""002""\n    },\n    {\n      ""bookings"": 20,\n      ""bus"": ""006""\n    },\n    {\n      ""bookings"": 25,\n      ""bus"": ""001""\n    },\n    {\n      ""bookings"": 29,\n      ""bus"": ""005""\n    },\n    {\n      ""bookings"": 282,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20",1.0,1.0,1.0,1.0
+C2,Que volume de circulação teve cada veículo?,True,True,efficiency_kwh_per_km,"[
+  ""bus""
+]",1.0,True,,6,0,1710,309659,718,312119,185,2501,,,"bus | bookings
+001 | 0.033460054460357054
+002 | 0.03931380975885675
+003 | 0.023028159082535884
+004 | NULL
+005 | 0.0017862759887409562
+006 | 0.05486503765659645","bus | bookings
+003 | 282
+002 | 127
+005 | 29
+001 | 25
+006 | 20
+004 | 1","bus | bookings
+001 | 0.033460054460357054
+002 | 0.03931380975885675
+003 | 0.023028159082535884
+004 | NULL
+005 | 0.0017862759887409562
+006 | 0.05486503765659645","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20",Que volume de circulação teve cada veículo?,"['A seguinte SQL foi gerada pelo sistema:\nSELECT SUM(analytics.fact_trip.battery_consumed_kw) / NULLIF(SUM(analytics.fact_trip.distance_km), 0) AS efficiency_kwh_per_km,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 6,\n  ""rows"": [\n    {\n      ""efficiency_kwh_per_km"": null,\n      ""bus"": ""004""\n    },\n    {\n      ""efficiency_kwh_per_km"": 0.03931380975885675,\n      ""bus"": ""002""\n    },\n    {\n      ""efficiency_kwh_per_km"": 0.05486503765659645,\n      ""bus"": ""006""\n    },\n    {\n      ""efficiency_kwh_per_km"": 0.033460054460357054,\n      ""bus"": ""001""\n    },\n    {\n      ""efficiency_kwh_per_km"": 0.0017862759887409562,\n      ""bus"": ""005""\n    },\n    {\n      ""efficiency_kwh_per_km"": 0.023028159082535884,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | bookings
+001 | 0.033460054460357054
+002 | 0.03931380975885675
+003 | 0.023028159082535884
+004 | NULL
+005 | 0.0017862759887409562
+006 | 0.05486503765659645","bus | bookings
+001 | 25
+002 | 127
+003 | 282
+004 | 1
+005 | 29
+006 | 20",1.0,0.18765953312752404,0.7506381325100961,0.7506381325100961
+C2,Distância total por autocarro,True,True,distance_km,"[
+  ""bus""
+]",1.0,True,,6,0,1089,535627,990,537759,161,2422,,,"bus | distancia_total_km
+001 | 231.6194676007498
+002 | 549.1708926819583
+003 | 1711.8172520310318
+004 | 0.0
+005 | 1785.8382579773966
+006 | 236.9450665716805","bus | distancia_total_km
+004 | 0
+002 | 549.1708926
+006 | 236.94506657
+001 | 231.61946760
+005 | 1785.8382579
+003 | 1711.8172520","bus | distancia_total_km
+001 | 231.6194676007498
+002 | 549.1708926819583
+003 | 1711.8172520310318
+004 | 0.0
+005 | 1785.8382579773966
+006 | 236.9450665716805","bus | distancia_total_km
+001 | 231.61946760
+002 | 549.1708926
+003 | 1711.8172520
+004 | 0
+005 | 1785.8382579
+006 | 236.94506657",Distância total por autocarro,"['A seguinte SQL foi gerada pelo sistema:\nSELECT SUM(analytics.fact_trip.distance_km) AS distance_km,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 6,\n  ""rows"": [\n    {\n      ""distance_km"": 0.0,\n      ""bus"": ""004""\n    },\n    {\n      ""distance_km"": 549.1708926819583,\n      ""bus"": ""002""\n    },\n    {\n      ""distance_km"": 236.9450665716805,\n      ""bus"": ""006""\n    },\n    {\n      ""distance_km"": 231.6194676007498,\n      ""bus"": ""001""\n    },\n    {\n      ""distance_km"": 1785.8382579773966,\n      ""bus"": ""005""\n    },\n    {\n      ""distance_km"": 1711.8172520310318,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | distancia_total_km
+001 | 231.6194676007498
+002 | 549.1708926819583
+003 | 1711.8172520310318
+004 | 0.0
+005 | 1785.8382579773966
+006 | 236.9450665716805","bus | distancia_total_km
+001 | 231.61946760
+002 | 549.1708926
+003 | 1711.8172520
+004 | 0
+005 | 1785.8382579
+006 | 236.94506657",1.0,0.9965857999555299,0.9863431998221193,0.9863431998221193
+C2,Quantos quilómetros percorreu cada autocarro no total?,True,True,distance_km,"[
+  ""bus""
+]",1.0,True,,6,0,1554,454385,9074,465171,161,2430,,,"bus | distancia_total_km
+001 | 231.6194676007498
+002 | 549.1708926819583
+003 | 1711.8172520310318
+004 | 0.0
+005 | 1785.8382579773966
+006 | 236.9450665716805","bus | distancia_total_km
+004 | 0
+002 | 549.1708926
+006 | 236.94506657
+001 | 231.61946760
+005 | 1785.8382579
+003 | 1711.8172520","bus | distancia_total_km
+001 | 231.6194676007498
+002 | 549.1708926819583
+003 | 1711.8172520310318
+004 | 0.0
+005 | 1785.8382579773966
+006 | 236.9450665716805","bus | distancia_total_km
+001 | 231.61946760
+002 | 549.1708926
+003 | 1711.8172520
+004 | 0
+005 | 1785.8382579
+006 | 236.94506657",Quantos quilómetros percorreu cada autocarro no total?,"['A seguinte SQL foi gerada pelo sistema:\nSELECT SUM(analytics.fact_trip.distance_km) AS distance_km,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 6,\n  ""rows"": [\n    {\n      ""distance_km"": 0.0,\n      ""bus"": ""004""\n    },\n    {\n      ""distance_km"": 549.1708926819583,\n      ""bus"": ""002""\n    },\n    {\n      ""distance_km"": 236.9450665716805,\n      ""bus"": ""006""\n    },\n    {\n      ""distance_km"": 231.6194676007498,\n      ""bus"": ""001""\n    },\n    {\n      ""distance_km"": 1785.8382579773966,\n      ""bus"": ""005""\n    },\n    {\n      ""distance_km"": 1711.8172520310318,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | distancia_total_km
+001 | 231.6194676007498
+002 | 549.1708926819583
+003 | 1711.8172520310318
+004 | 0.0
+005 | 1785.8382579773966
+006 | 236.9450665716805","bus | distancia_total_km
+001 | 231.61946760
+002 | 549.1708926
+003 | 1711.8172520
+004 | 0
+005 | 1785.8382579
+006 | 236.94506657",1.0,0.9965857999555299,0.9863431998221193,0.9863431998221193
+C2,Mostra a distância total de cada veículo,True,True,distance_km,"[
+  ""bus""
+]",1.0,True,,6,0,3722,348541,795,353339,161,2423,,,"bus | distancia_total_km
+001 | 231.6194676007498
+002 | 549.1708926819583
+003 | 1711.8172520310318
+004 | 0.0
+005 | 1785.8382579773966
+006 | 236.9450665716805","bus | distancia_total_km
+004 | 0
+002 | 549.1708926
+006 | 236.94506657
+001 | 231.61946760
+005 | 1785.8382579
+003 | 1711.8172520","bus | distancia_total_km
+001 | 231.6194676007498
+002 | 549.1708926819583
+003 | 1711.8172520310318
+004 | 0.0
+005 | 1785.8382579773966
+006 | 236.9450665716805","bus | distancia_total_km
+001 | 231.61946760
+002 | 549.1708926
+003 | 1711.8172520
+004 | 0
+005 | 1785.8382579
+006 | 236.94506657",Mostra a distância total de cada veículo,"['A seguinte SQL foi gerada pelo sistema:\nSELECT SUM(analytics.fact_trip.distance_km) AS distance_km,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 6,\n  ""rows"": [\n    {\n      ""distance_km"": 0.0,\n      ""bus"": ""004""\n    },\n    {\n      ""distance_km"": 549.1708926819583,\n      ""bus"": ""002""\n    },\n    {\n      ""distance_km"": 236.9450665716805,\n      ""bus"": ""006""\n    },\n    {\n      ""distance_km"": 231.6194676007498,\n      ""bus"": ""001""\n    },\n    {\n      ""distance_km"": 1785.8382579773966,\n      ""bus"": ""005""\n    },\n    {\n      ""distance_km"": 1711.8172520310318,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | distancia_total_km
+001 | 231.6194676007498
+002 | 549.1708926819583
+003 | 1711.8172520310318
+004 | 0.0
+005 | 1785.8382579773966
+006 | 236.9450665716805","bus | distancia_total_km
+001 | 231.61946760
+002 | 549.1708926
+003 | 1711.8172520
+004 | 0
+005 | 1785.8382579
+006 | 236.94506657",1.0,0.9965857999555299,0.9863431998221193,0.9863431998221193
+C2,Quantos alertas houve em março?,True,True,bookings,"[
+  ""time""
+]",1.0,True,,19,0,9310,538662,445,549092,170,2549,,,"total_alertas_marco
+12
+12
+12
+12
+12
+12
+15
+17
+17
+18
+18
+18
+18
+18
+18
+18
+18
+18
+18","total_alertas_marco
+4046","total_alertas_marco
+12","total_alertas_marco
+4046",Quantos alertas houve em março?,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS bookings,\n       analytics.dim_time.utc_date AS time_day\nFROM analytics.fact_trip\nJOIN analytics.dim_time ON analytics.fact_trip.start_time_key = analytics.dim_time.time_key\nWHERE EXTRACT(MONTH FROM analytics.fact_trip.trip_start_ts) = 3\nGROUP BY analytics.dim_time.utc_date;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 19,\n  ""rows"": [\n    {\n      ""bookings"": 12,\n      ""time_day"": ""2026-03-01""\n    },\n    {\n      ""bookings"": 12,\n      ""time_day"": ""2026-03-02""\n    },\n    {\n      ""bookings"": 12,\n      ""time_day"": ""2026-03-03""\n    },\n    {\n      ""bookings"": 12,\n      ""time_day"": ""2026-03-04""\n    },\n    {\n      ""bookings"": 12,\n      ""time_day"": ""2026-03-05""\n    },\n    {\n      ""bookings"": 12,\n      ""time_day"": ""2026-03-06""\n    },\n    {\n      ""bookings"": 17,\n      ""time_day"": ""2026-03-07""\n    },\n    {\n      ""bookings"": 17,\n      ""time_day"": ""2026-03-08""\n    },\n    {\n      ""bookings"": 15,\n      ""time_day"": ""2026-03-09""\n    },\n    {\n      ""bookings"": 18,\n      ""time_day"": ""2026-03-10""\n    },\n    {\n      ""bookings"": 18,\n      ""time_day"": ""2026-03-11""\n    },\n    {\n      ""bookings"": 18,\n      ""time_day"": ""2026-03-12""\n    },\n    {\n      ""bookings"": 18,\n      ""time_day"": ""2026-03-13""\n    },\n    {\n      ""bookings"": 18,\n      ""time_day"": ""2026-03-14""\n    },\n    {\n      ""bookings"": 18,\n      ""time_day"": ""2026-03-15""\n    },\n    {\n      ""bookings"": 18,\n      ""time_day"": ""2026-03-16""\n    },\n    {\n      ""bookings"": 18,\n      ""time_day"": ""2026-03-17""\n    },\n    {\n      ""bookings"": 18,\n      ""time_day"": ""2026-03-18""\n    },\n    {\n      ""bookings"": 18,\n      ""time_day"": ""2026-03-19""\n    }\n  ]\n}']","total_alertas_marco
+12","total_alertas_marco
+4046",0.0,0.20805583951483064,0.8322233580593226,0.8322233580593226
+C2,Mostra o número de alertas durante o mês de março,True,True,alert_count,"[
+  ""time""
+]",1.0,True,,1,0,1788,177157,1418,180415,171,1612,,,"total_alertas_marco
+188069","total_alertas_marco
+4046","total_alertas_marco
+188069","total_alertas_marco
+4046",Mostra o número de alertas durante o mês de março,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS alert_count,\n       analytics.dim_time.month_of_year AS time_month\nFROM analytics.fact_alert\nJOIN analytics.dim_time ON DATE(analytics.fact_alert.alert_ts) = analytics.dim_time.utc_date\nWHERE EXTRACT(MONTH FROM analytics.fact_alert.alert_ts) = 3\nGROUP BY analytics.dim_time.month_of_year;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""alert_count"": 188069,\n      ""time_month"": 3\n    }\n  ]\n}']","total_alertas_marco
+188069","total_alertas_marco
+4046",1.0,0.21564779029568326,0.862591161182733,0.862591161182733
+C2,Qual é o autocarro que mais bateria consumiu no total?,True,True,battery_consumed_kw,"[
+  ""bus""
+]",1.0,True,,1,0,24893,338647,1814,376888,169,2459,,,"bus | consumo_total_bateria_kw
+003 | 39.42000000000002","bus | consumo_total_bateria_kw
+003 | 39.42000000","bus | consumo_total_bateria_kw
+003 | 39.42000000000002","bus | consumo_total_bateria_kw
+003 | 39.42000000",Qual é o autocarro que mais bateria consumiu no total?,"['A seguinte SQL foi gerada pelo sistema:\nSELECT SUM(analytics.fact_trip.battery_consumed_kw) AS battery_consumed_kw,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id\nORDER BY battery_consumed_kw DESC\nLIMIT 1;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""battery_consumed_kw"": 39.42000000000002,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | consumo_total_bateria_kw
+003 | 39.42000000000002","bus | consumo_total_bateria_kw
+003 | 39.42000000",1.0,0.9971320445678402,0.9885281782713609,0.9885281782713609
+C2,Qual foi o autocarro que gastou mais bateria no total?,True,True,battery_consumed_kw,"[
+  ""bus""
+]",1.0,True,,1,0,1206,327225,2733,331237,169,2458,,,"bus | consumo_total_bateria_kw
+003 | 39.42000000000002","bus | consumo_total_bateria_kw
+003 | 39.42000000","bus | consumo_total_bateria_kw
+003 | 39.42000000000002","bus | consumo_total_bateria_kw
+003 | 39.42000000",Qual foi o autocarro que gastou mais bateria no total?,"['A seguinte SQL foi gerada pelo sistema:\nSELECT SUM(analytics.fact_trip.battery_consumed_kw) AS battery_consumed_kw,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id\nORDER BY battery_consumed_kw DESC\nLIMIT 1;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""battery_consumed_kw"": 39.42000000000002,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | consumo_total_bateria_kw
+003 | 39.42000000000002","bus | consumo_total_bateria_kw
+003 | 39.42000000",1.0,0.7471320445678402,0.9885281782713609,0.9885281782713609
+C2,Qual foi a maior distância feita por cada autocarro?,True,True,distance_km,"[
+  ""bus""
+]",1.0,True,,1,0,11254,484296,7467,503389,169,2433,,,"bus | maior_distancia_registada_km
+005 | 742.9369524710095","bus | maior_distancia_registada_km
+005 | 742.93695247
+006 | 11.847253328
+001 | 9.2647787040
+003 | 8.8251017232
+002 | 4.3241814919
+004 | 0","bus | maior_distancia_registada_km
+005 | 742.9369524710095","bus | maior_distancia_registada_km
+001 | 9.2647787040
+002 | 4.3241814919
+003 | 8.8251017232
+004 | 0
+005 | 742.93695247
+006 | 11.847253328",Qual foi a maior distância feita por cada autocarro?,"['A seguinte SQL foi gerada pelo sistema:\nSELECT MAX(analytics.fact_trip.distance_km) AS distance_km,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id\nORDER BY distance_km DESC\nLIMIT 1;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""distance_km"": 742.9369524710095,\n      ""bus"": ""005""\n    }\n  ]\n}']","bus | maior_distancia_registada_km
+005 | 742.9369524710095","bus | maior_distancia_registada_km
+001 | 9.2647787040
+002 | 4.3241814919
+003 | 8.8251017232
+004 | 0
+005 | 742.93695247
+006 | 11.847253328",1.0,0.4460111680724566,0.9269018151469693,0.9269018151469693
+C2,Mostra a distância máxima de cada veículo,True,True,distance_km,"[
+  ""bus""
+]",1.0,True,,1,0,3951,394444,4023,402713,169,2433,,,"bus | maior_distancia_registada_km
+005 | 742.9369524710095","bus | maior_distancia_registada_km
+005 | 742.93695247
+006 | 11.847253328
+001 | 9.2647787040
+003 | 8.8251017232
+002 | 4.3241814919
+004 | 0","bus | maior_distancia_registada_km
+005 | 742.9369524710095","bus | maior_distancia_registada_km
+001 | 9.2647787040
+002 | 4.3241814919
+003 | 8.8251017232
+004 | 0
+005 | 742.93695247
+006 | 11.847253328",Mostra a distância máxima de cada veículo,"['A seguinte SQL foi gerada pelo sistema:\nSELECT MAX(analytics.fact_trip.distance_km) AS distance_km,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id\nORDER BY distance_km DESC\nLIMIT 1;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""distance_km"": 742.9369524710095,\n      ""bus"": ""005""\n    }\n  ]\n}']","bus | maior_distancia_registada_km
+005 | 742.9369524710095","bus | maior_distancia_registada_km
+001 | 9.2647787040
+002 | 4.3241814919
+003 | 8.8251017232
+004 | 0
+005 | 742.93695247
+006 | 11.847253328",1.0,0.4460111680724566,0.9269018151469693,0.9269018151469693
+C2,Qual foi o veículo mais utilizado em número de viagens?,True,True,bookings,"[
+  ""bus""
+]",1.0,True,,1,0,8010,278066,1095,287307,161,1619,,,"bus | numero_viagens
+003 | 282","bus | numero_viagens
+003 | 282","bus | numero_viagens
+003 | 282","bus | numero_viagens
+003 | 282",Qual foi o veículo mais utilizado em número de viagens?,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS bookings,\n       analytics.dim_bus.bus_id AS bus\nFROM analytics.fact_trip\nJOIN analytics.dim_bus ON analytics.fact_trip.bus_key = analytics.dim_bus.bus_key\nGROUP BY analytics.dim_bus.bus_id\nORDER BY bookings DESC\nLIMIT 1;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""bookings"": 282,\n      ""bus"": ""003""\n    }\n  ]\n}']","bus | numero_viagens
+003 | 282","bus | numero_viagens
+003 | 282",1.0,1.0,1.0,1.0
+C2,Quem fez mais viagens?,True,True,bookings,[],1.0,True,,1,0,1006,367265,21056,389488,85,2025,,,"bus | numero_viagens
+484 | 484","bus | numero_viagens
+003 | 282","bus | numero_viagens
+484 | 484","bus | numero_viagens
+003 | 282",Quem fez mais viagens?,"['A seguinte SQL foi gerada pelo sistema:\nSELECT COUNT(*) AS bookings\nFROM analytics.fact_trip\nORDER BY bookings DESC\nLIMIT 1;\n\nResultado obtido pela execução da SQL:\n{\n  ""row_count"": 1,\n  ""rows"": [\n    {\n      ""bookings"": 484\n    }\n  ]\n}']","bus | numero_viagens
+484 | 484","bus | numero_viagens
+003 | 282",0.0,0.2279623358854916,0.9118493435419665,0.9118493435419665
